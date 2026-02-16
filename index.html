@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Suresh Assistant</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      color: white;
+      padding: 30px;
+    }
+    input {
+      padding: 10px;
+      width: 70%;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🤖 Suresh Assistant</h1>
+
+<input type="text" id="command" placeholder="Type your command here">
+<br>
+<button onclick="runCommand()">Send</button>
+
+<p id="response"></p>
+
+<script>
+function runCommand() {
+  let input = document.getElementById("command").value.toLowerCase();
+  let response = "";
+
+  if (input.includes("hello")) {
+    response = "Hello Suresh! 👋";
+  }
+  else if (input.includes("time")) {
+    response = "Current time is " + new Date().toLocaleTimeString();
+  }
+  else if (input.includes("open youtube")) {
+    response = "Opening YouTube...";
+    window.open("https://youtube.com");
+  }
+  else {
+    response = "Sorry, I don't understand.";
+  }
+
+  document.getElementById("response").innerText = response;
+}
+</script>
+
+</body>
+</html>
